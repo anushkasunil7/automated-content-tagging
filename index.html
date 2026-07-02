@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automated Content Tagging</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Automated Content Tagging</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            rows="10"
+            cols="60"
+            placeholder="Enter your article or blog text here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">Generate Tag</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <h2>Predicted Tag:</h2>
+
+    <h3>{{ prediction }}</h3>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
